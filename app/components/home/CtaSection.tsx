@@ -38,10 +38,30 @@ export function CtaSection() {
                         }}
                     >
                         <div className="w-full px-7 py-10 md:px-10 md:py-12 flex flex-col gap-6">
-                            <h2 className="text-2xl leading-tight md:text-4xl normal-case tracking-normal">
+                            <motion.h2
+                                className="text-2xl leading-tight md:text-4xl normal-case tracking-normal"
+                                initial={{ opacity: 0, x: 28 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true, amount: 0.6 }}
+                                transition={{
+                                    duration: 0.45,
+                                    delay: 0.14,
+                                    ease: "easeOut",
+                                }}
+                            >
                                 Looking for a commercial cleaning service?
-                            </h2>
-                            <div className="flex flex-col gap-3">
+                            </motion.h2>
+                            <motion.div
+                                className="flex flex-col gap-3"
+                                initial={{ opacity: 0, x: 32 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true, amount: 0.5 }}
+                                transition={{
+                                    duration: 0.5,
+                                    delay: 0.2,
+                                    ease: "easeOut",
+                                }}
+                            >
                                 <motion.a
                                     href="tel:+1-800-123-4567"
                                     className="py-3 px-5 rounded-full shadow-lg backdrop-blur-md inline-flex items-center justify-around text-lg font-medium bg-white text-accent hover:text-white max-w-48 hover:bg-black transition-colors duration-300"
@@ -63,7 +83,7 @@ export function CtaSection() {
                                         <ChevronRight className="h-5 w-5 stroke-1.5" />
                                     </Link>
                                 </motion.div>
-                            </div>
+                            </motion.div>
                         </div>
                     </motion.div>
                 </div>

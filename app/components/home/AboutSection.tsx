@@ -92,7 +92,7 @@ export function AboutSection() {
                         QUALITY COMMERCIAL CLEANING SINCE 1995.
                     </motion.p>
                     <motion.div
-                        className="flex flex-col gap-4 text-lg font-medium"
+                        className="flex flex-col text-black/75 gap-4 text-lg font-medium"
                         variants={sectionVariants}
                     >
                         <motion.p variants={textLineVariants}>

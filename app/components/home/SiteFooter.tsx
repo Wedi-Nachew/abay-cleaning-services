@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 
 const footerServices = ["OFFICE", "FINANCIAL", "RELIGIOUS", "PROPERTY"];
 const quickLinks = [
@@ -29,17 +30,25 @@ export function SiteFooter() {
             <div className="mx-auto max-w-350 px-4 md:px-8">
                 <div className="mb-24 flex flex-col justify-between gap-16 md:flex-row">
                     <motion.div
-                        className="md:w-1/3"
+                        className="md:w-1/3 flex flex-col gap-4"
                         initial={{ opacity: 0, y: 18 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.5 }}
                         transition={{ duration: 0.4 }}
                     >
-                        <h3 className="accent-text mb-8 text-3xl">
-                            ABAY_CLEANING
-                        </h3>
+                        <div className="flex items-center gap-2">
+                            <Image
+                                src="/company_logo.png"
+                                alt="Abay Cleaning"
+                                width={50}
+                                height={50}
+                            />
+                            <p className="font-bold text-white text-2xl">
+                                ABAY CLEANING SERVICES
+                            </p>
+                        </div>
                         <p className="text-lg font-semibold leading-tight uppercase italic">
-                            TWENTY YEARS OF PURITY. ZERO BS JANITORIAL SERVICES
+                            TWENTY YEARS OF PURITY. SPOTLESS JANITORIAL SERVICES
                             FOR THE CHICAGO WEST SUBURBS.
                         </p>
                         <div className="mt-12 flex flex-col items-start gap-4">

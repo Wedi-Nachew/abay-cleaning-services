@@ -2,6 +2,30 @@
 
 import { motion } from "motion/react";
 
+const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const overlayTextVariants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.08,
+            delayChildren: 0.16,
+        },
+    },
+};
+
+const overlayLineVariants = {
+    hidden: { opacity: 0, y: 14 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.45,
+            ease: smoothEase,
+        },
+    },
+};
+
 const primaryServices = [
     {
         id: "01",
@@ -67,14 +91,7 @@ const tertiaryServices = [
 
 export function ServicesSection() {
     return (
-        <motion.section
-            className="overflow-hidden bg-white py-24"
-            id="services"
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-        >
+        <section className="overflow-hidden bg-white py-24" id="services">
             <div className="mx-auto max-w-350 px-4 md:px-8">
                 <motion.h2
                     className="mb-12 text-6xl leading-none"
@@ -88,7 +105,7 @@ export function ServicesSection() {
                 </motion.h2>
 
                 <div className="flex flex-col border-black">
-                    {primaryServices.map((service, index) => (
+                    {primaryServices.map((service) => (
                         <motion.div
                             className={`flex flex-col  ${
                                 service.reverse
@@ -96,13 +113,30 @@ export function ServicesSection() {
                                     : "md:flex-row"
                             }`}
                             key={service.id}
-                            initial={{ opacity: 0, y: 8 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.22 }}
-                            transition={{ duration: 0.5, delay: index * 0.08 }}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{
+                                once: true,
+                                amount: 0.35,
+                                margin: "0px 0px -10% 0px",
+                            }}
                         >
-                            <div
+                            <motion.div
                                 className={`group relative h-120 overflow-hidden md:w-3/5 md:border-b-0 `}
+                                variants={{
+                                    hidden: {
+                                        opacity: 0,
+                                        x: service.reverse ? 50 : -50,
+                                    },
+                                    visible: {
+                                        opacity: 1,
+                                        x: 0,
+                                        transition: {
+                                            duration: 0.8,
+                                            ease: smoothEase,
+                                        },
+                                    },
+                                }}
                             >
                                 <img
                                     alt={service.title}
@@ -110,34 +144,53 @@ export function ServicesSection() {
                                     src={service.image}
                                 />
                                 <div className="absolute inset-0 bg-black/10 transition-all duration-500 group-hover:bg-transparent"></div>
-                                <div
+                                <motion.div
                                     className={`absolute bottom-0 left-0 w-full bg-linear-to-t from-black/80 to-transparent p-8 ${
                                         service.reverse
                                             ? "text-right"
                                             : "text-left"
                                     }`}
+                                    variants={overlayTextVariants}
                                 >
-                                    <h3 className="mb-4 text-3xl text-white md:text-5xl">
+                                    <motion.h3
+                                        className="mb-4 text-3xl text-white md:text-5xl"
+                                        variants={overlayLineVariants}
+                                    >
                                         {service.title}
-                                    </h3>
-                                    <p
+                                    </motion.h3>
+                                    <motion.p
                                         className={`text-lg italic text-white ${
                                             service.reverse
                                                 ? "ml-auto max-w-md"
                                                 : "max-w-md"
                                         }`}
+                                        variants={overlayLineVariants}
                                     >
                                         {service.subtitle}
-                                    </p>
-                                </div>
-                            </div>
+                                    </motion.p>
+                                </motion.div>
+                            </motion.div>
 
-                            <div
+                            <motion.div
                                 className={`flex flex-col justify-center p-12 md:w-2/5 ${
                                     service.darkPanel
                                         ? "bg-accent text-white"
                                         : "bg-white text-black"
                                 }`}
+                                variants={{
+                                    hidden: {
+                                        opacity: 0,
+                                        x: service.reverse ? -50 : 50,
+                                    },
+                                    visible: {
+                                        opacity: 1,
+                                        x: 0,
+                                        transition: {
+                                            duration: 0.8,
+                                            ease: smoothEase,
+                                        },
+                                    },
+                                }}
                             >
                                 <span
                                     className={`${service.darkPanel ? "text-white" : "text-accent"} mb-8 text-6xl font-black `}
@@ -147,7 +200,7 @@ export function ServicesSection() {
                                 <p className="text-2xl  leading-tight uppercase">
                                     {service.description}
                                 </p>
-                            </div>
+                            </motion.div>
                         </motion.div>
                     ))}
 
@@ -160,12 +213,20 @@ export function ServicesSection() {
                                         : "bg-white"
                                 } ${index === 0 ? "md:w-1/2" : "md:w-1/2"}`}
                                 key={service.id}
-                                initial={{ opacity: 0, y: 12 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.25 }}
+                                initial={{
+                                    opacity: 0,
+                                    x: index === 0 ? -50 : 50,
+                                }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{
+                                    once: true,
+                                    amount: 0.42,
+                                    margin: "0px 0px -10% 0px",
+                                }}
                                 transition={{
-                                    duration: 0.45,
+                                    duration: 0.9,
                                     delay: index * 0.08,
+                                    ease: smoothEase,
                                 }}
                             >
                                 <span
@@ -210,12 +271,20 @@ export function ServicesSection() {
                                         : "bg-accent text-white"
                                 } ${index === 0 ? "md:w-1/2" : "md:w-1/2"}`}
                                 key={service.id}
-                                initial={{ opacity: 0, y: 22 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.25 }}
+                                initial={{
+                                    opacity: 0,
+                                    x: index === 0 ? -50 : 50,
+                                }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{
+                                    once: true,
+                                    amount: 0.42,
+                                    margin: "0px 0px -10% 0px",
+                                }}
                                 transition={{
-                                    duration: 0.45,
+                                    duration: 0.9,
                                     delay: index * 0.08,
+                                    ease: smoothEase,
                                 }}
                             >
                                 <span
@@ -251,6 +320,6 @@ export function ServicesSection() {
                     </div>
                 </div>
             </div>
-        </motion.section>
+        </section>
     );
 }

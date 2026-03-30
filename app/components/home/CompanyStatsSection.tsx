@@ -45,13 +45,7 @@ export function CompanyStatsSection() {
                 />
                 <div className="absolute inset-0 bg-black/35"></div>
 
-                <motion.div
-                    className="relative mx-auto max-w-350 px-4 py-14 text-white md:px-8 md:py-18 flex flex-col gap-6 md:gap-10"
-                    initial={{ opacity: 0, y: 22 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.55, ease: "easeOut" }}
-                >
+                <div className="relative mx-auto max-w-350 px-4 py-14 text-white md:px-8 md:py-18 flex flex-col gap-6 md:gap-10">
                     <div className="grid grid-cols-2 lg:grid-cols-4">
                         {stats.map((stat, index) => (
                             <motion.div
@@ -100,7 +94,7 @@ export function CompanyStatsSection() {
                             </motion.article>
                         ))}
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

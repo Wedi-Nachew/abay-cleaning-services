@@ -41,13 +41,7 @@ export function TestimonialSection() {
     const activeTestimonial = testimonials[activeIndex];
 
     return (
-        <motion.section
-            className="accent-bg py-18 text-white"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-        >
+        <section className="accent-bg py-18 text-white">
             <div className="mx-auto max-w-350 px-4 md:px-6">
                 <div className="flex flex-col items-start gap-12 md:gap-16 lg:flex-row">
                     <motion.div
@@ -58,7 +52,13 @@ export function TestimonialSection() {
                     >
                         <Quote className="-mt-8 md:-mt-20 select-none h-12 w-12  md:h-30 md:w-30 leading-none opacity-65 italic" />
                     </motion.div>
-                    <div className="flex-1">
+                    <motion.div
+                        className="flex-1"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{ duration: 0.45, ease: "easeOut" }}
+                    >
                         <div className="overflow-hidden">
                             <AnimatePresence mode="wait">
                                 <motion.div
@@ -95,7 +95,13 @@ export function TestimonialSection() {
                             </AnimatePresence>
                         </div>
 
-                        <div className="mt-8 flex items-center justify-between gap-6">
+                        <motion.div
+                            className="mt-8 flex items-center justify-between gap-6"
+                            initial={{ opacity: 0, y: 12 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.5 }}
+                            transition={{ duration: 0.35, delay: 0.1 }}
+                        >
                             <div className="flex items-center gap-3">
                                 <button
                                     aria-label="Previous testimonial"
@@ -141,10 +147,10 @@ export function TestimonialSection() {
                                     );
                                 })}
                             </div>
-                        </div>
-                    </div>
+                        </motion.div>
+                    </motion.div>
                 </div>
             </div>
-        </motion.section>
+        </section>
     );
 }

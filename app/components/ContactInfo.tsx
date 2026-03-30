@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 const ContactInfo = () => {
     return (
         <motion.section
-            className="py-9 bg-mist-900 text-white flex flex-col md:flex-row justify-around gap-4"
+            className="py-9 bg-mist-900 text-white flex flex-col md:flex-row justify-around gap-8 px-6"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.35 }}
